@@ -5,20 +5,20 @@ backend:
   replicas: 1
   image:
     repository: ghcr.io/ruty7383-afk/shoplist-backend
-    tag: latest
+    tag: 561b171
 
 stats:
   replicas: 1
   image:
     repository: ghcr.io/ruty7383-afk/shoplist-stats
-    tag: latest
+    tag: 561b171
 
 frontend:
   replicas: 1
   nodePort: 30080
   image:
     repository: ghcr.io/ruty7383-afk/shoplist-frontend
-    tag: latest
+    tag: 561b171
 
 postgres:
   database: shoplist
