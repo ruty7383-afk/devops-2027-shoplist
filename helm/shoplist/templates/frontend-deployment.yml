@@ -4,7 +4,7 @@
 # Checklist:
 #   [ ] four levels: apiVersion, kind, metadata, spec
 #   [ ] app: frontend in two places, identical
-#   [ ] image: shoplist-frontend:local and imagePullPolicy: Never
+#   [ ] image: {{ .Values.frontend.image.repository }}:{{ .Values.frontend.image.tag }} and imagePullPolicy: Never
 #   [ ] containerPort: 80
 #   [ ] no env, no Secret, no readinessProbe
 #
@@ -28,7 +28,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: shoplist-frontend:local
+          image: {{ .Values.frontend.image.repository }}:{{ .Values.frontend.image.tag }}
           imagePullPolicy: {{ .Values.imagePullPolicy }}  
           ports:
             - containerPort: 80
