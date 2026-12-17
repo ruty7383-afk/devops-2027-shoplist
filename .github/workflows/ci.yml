@@ -4,6 +4,7 @@ name: ShopList CI
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -53,3 +54,13 @@ jobs:
           docker build -t "$IMAGE:$TAG" -t "$IMAGE:latest" -f "app/${{ matrix.service }}/Dockerfile" "app/${{ matrix.service }}"
           docker push "$IMAGE:$TAG"
           docker push "$IMAGE:latest"
+
+      - name: Build Summary
+        run: |
+          OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          TAG="${GITHUB_SHA::7}"
+
+          echo "## ShopList Images" >> $GITHUB_STEP_SUMMARY
+          echo "| Service | Image | Tags |" >> $GITHUB_STEP_SUMMARY
+          echo "|---|---|---|" >> $GITHUB_STEP_SUMMARY
+          echo "| ${{ matrix.service }} | ghcr.io/$OWNER/shoplist-${{ matrix.service }} | $TAG, latest |" >> $GITHUB_STEP_SUMMARY
